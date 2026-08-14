@@ -3,13 +3,19 @@ return {
   -- opts merges with LazyVim's gitsigns opts (no config override).
   opts = {
     current_line_blame = true,
-    current_line_blame_opts = { delay = 0 },
+    current_line_blame_opts = {
+      delay = 0,
+      virt_text_pos = "eol",
+    },
   },
   init = function()
-    -- Keep the inline blame readable over the cursorline; re-apply on
-    -- colorscheme changes since those reset highlight groups.
+    -- Bright cyan on dark bg — readable over CursorLine (gold was washing out).
     local function set_blame_hl()
-      vim.api.nvim_set_hl(0, "GitSignsCurrentLineBlame", { fg = "#ffcc66" })
+      vim.api.nvim_set_hl(0, "GitSignsCurrentLineBlame", {
+        fg = "#7dcfff",
+        bold = true,
+        italic = false,
+      })
     end
     vim.api.nvim_create_autocmd("ColorScheme", {
       group = vim.api.nvim_create_augroup("blame_readable", { clear = true }),
