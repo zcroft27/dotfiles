@@ -23,10 +23,11 @@ return {
         hl.Comment = { fg = "#a9b1d6", italic = false }
         hl["@comment"] = { fg = "#a9b1d6", italic = false }
 
-        -- Visible block cursor on CursorLine (was blending into the line bg).
+        -- Visible cursors (normal = light block; insert = bright orange bar).
         hl.Cursor = { fg = c.bg, bg = "#c0caf5" }
         hl.lCursor = { fg = c.bg, bg = "#c0caf5" }
-        hl.TermCursor = { fg = c.bg, bg = "#c0caf5" }
+        hl.TermCursor = { fg = c.bg, bg = "#ff9e64" }
+        hl.CursorInsert = { fg = c.bg, bg = "#ff9e64" }
 
         -- Inline blame over CursorLine.
         hl.GitSignsCurrentLineBlame = { fg = "#7dcfff", bold = true }
