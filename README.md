@@ -8,6 +8,8 @@ mv ~/.zshrc ~/.zshrc.backup
 stow zshrc
 stow nvim
 stow tmux
+stow claude
+./claude/setup-serena.sh
 cd brew
 brew bundle install
 ```
